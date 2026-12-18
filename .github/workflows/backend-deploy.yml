@@ -14,7 +14,7 @@ permissions:
 jobs:
   test:
     name: Test Backend
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || 'hhs' }}
     defaults:
       run:
         working-directory: backend
@@ -63,7 +63,7 @@ jobs:
 
   deploy:
     name: Deploy to EC2
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || 'hhs' }}
     needs: test
     if: github.ref == 'refs/heads/main'
 
@@ -100,7 +100,7 @@ jobs:
 
   notify:
     name: Notify Deployment
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || 'hhs' }}
     needs: [test, deploy]
     if: always()
 
