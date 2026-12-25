@@ -5,7 +5,9 @@ services:
       dockerfile: Dockerfile
       target: development 
     env_file:
-      - ./.env.local
+      # Optional so `docker compose config` validates in CI, where the gitignored file does not exist.
+      - path: ./.env.local
+        required: false
     container_name: communityhub-backend
     ports:
       - "3000:3000"
@@ -30,7 +32,8 @@ services:
     image: postgres:18-alpine
     container_name: communityhub-postgres
     env_file:
-      - ./.env.local
+      - path: ./.env.local
+        required: false
     ports:
       - "5433:5432"
     environment:
@@ -73,7 +76,8 @@ services:
     image: dpage/pgadmin4:latest
     container_name: communityhub-pgadmin
     env_file:
-      - ./.env.local
+      - path: ./.env.local
+        required: false
     ports:
       - "5050:80"
     environment:
