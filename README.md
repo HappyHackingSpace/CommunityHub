@@ -1,5 +1,7 @@
 # CommunityHub
 
+English · [Kurmancî](README.kmr.md)
+
 CommunityHub is a platform for managing communities, their members, meetings, tasks, and social activity. This repository is a monorepo that holds both the web frontend and the API backend in a single place, so the two applications can be developed, versioned, and reviewed together.
 
 ## Repository structure
