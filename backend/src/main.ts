@@ -3,8 +3,6 @@ import { AppModule } from './app.module';
 import { WsAuthAdapter } from './modules/notifications/infrastructure/websocket/ws-auth.adapter';
 import { apiReference } from '@scalar/nestjs-api-reference';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
-import * as express from 'express';
-import * as path from 'path';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -19,8 +17,6 @@ async function bootstrap() {
   });
 
   app.useWebSocketAdapter(new WsAuthAdapter(app));
-
-  app.use(express.static(path.join(__dirname)));
 
   const config = new DocumentBuilder()
     .setTitle('CommunityHub API')
